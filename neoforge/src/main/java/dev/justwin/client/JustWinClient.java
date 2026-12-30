@@ -9,6 +9,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.minecraft.client.Minecraft;
@@ -128,6 +130,24 @@ public final class JustWinClient {
         var ctx = new StageContext(event.getPoseStack(), mc.renderBuffers().bufferSource(), event.getCamera());
         if (cue.fast()) new Reel(ctx, orientedCue(t), t).render();
         else new Theater(ctx, orientedCue(t), t).render();
+    }
+
+    @SubscribeEvent
+    public static void chatAboveCaptions(RenderGuiLayerEvent.Pre event) {
+        if (cue == null || cue.fast() || !VanillaGuiLayers.CHAT.equals(event.getName())) return;
+        if (Minecraft.getInstance().screen instanceof net.minecraft.client.gui.screens.ChatScreen) return;
+
+        // Vanilla chat ends 40 pixels above the bottom. Leave room for the caption and opening hint.
+        int offset = cue.act() == Act.CALL ? 48 : 32;
+        var graphics = event.getGuiGraphics();
+        event.setCanceled(true);
+        graphics.pose().pushPose();
+        try {
+            graphics.pose().translate(0, -offset, 0);
+            event.getLayer().render(graphics, event.getPartialTick());
+        } finally {
+            graphics.pose().popPose();
+        }
     }
 
     @SubscribeEvent
