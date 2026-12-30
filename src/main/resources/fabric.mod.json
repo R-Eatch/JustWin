@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "justwin",
+  "version": "${version}",
+  "name": "What If I Just Win?",
+  "description": "输入 /justwin，站着不动看 Minecraft 自己通关。| Type /justwin and watch Minecraft beat itself.",
+  "authors": ["JustWin"],
+  "license": "MIT",
+  "environment": "*",
+  "mixins": [{"config":"justwin.client.mixins.json", "environment":"client"}],
+  "entrypoints": {
+    "main": ["dev.justwin.JustWin"],
+    "client": ["dev.justwin.client.JustWinClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.4"
+  }
+}

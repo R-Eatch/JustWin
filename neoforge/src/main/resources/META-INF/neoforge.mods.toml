@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="justwin"
+version="${mod_version}"
+displayName="What If I Just Win?"
+authors="JustWin"
+description='''输入 /justwin，站着不动看 Minecraft 自己通关。
+Type /justwin and watch Minecraft beat itself.'''
+
+[[mixins]]
+config="justwin.client.mixins.json"
+
+[[dependencies.justwin]]
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.justwin]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraft_version}]"
+ordering="NONE"
+side="BOTH"

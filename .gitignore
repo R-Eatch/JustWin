@@ -1,0 +1,17 @@
+.gradle/
+build/
+run/
+out/
+.idea/
+.vscode/
+*.iml
+*.class
+*.jar
+*.log
+*.zip
+*.tmp
+.env
+.env.*
+.DS_Store
+!gradle/wrapper/gradle-wrapper.jar
+!neoforge/gradle/wrapper/gradle-wrapper.jar

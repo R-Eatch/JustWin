@@ -1,0 +1,44 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.144'
+}
+
+group = 'dev.justwin'
+version = mod_version
+base { archivesName = 'justwin' }
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+neoForge {
+    version = project.neo_version
+    parchment {
+        minecraftVersion = project.minecraft_version
+        mappingsVersion = '2024.11.17'
+    }
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods {
+        justwin { sourceSet sourceSets.main }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    def metadata = [mod_version: project.version, minecraft_version: minecraft_version, neo_version: neo_version]
+    inputs.properties metadata
+    filesMatching('META-INF/neoforge.mods.toml') { expand metadata }
+}
+
+jar {
+    from('../LICENSE')
+    archiveFileName = "justwin-${mod_version}-neoforge-${minecraft_version}.jar"
+}
